@@ -1,0 +1,88 @@
+'use client';
+
+import type { Lote } from '@/lib/types';
+import { waLote } from '@/lib/whatsapp';
+
+interface Props {
+  lote: Lote;
+  fav: boolean;
+  onOpen: () => void;
+  onToggleFav: () => void;
+}
+
+export default function LoteCard({ lote, fav, onOpen, onToggleFav }: Props) {
+  return (
+    <article style={{ background: '#FBF9F3', border: '1px solid #C3BBA8', borderRadius: 2, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
+      {/* Photo placeholder */}
+      <div className="photo-placeholder" style={{ position: 'relative', height: 170, borderBottom: '1px solid #C3BBA8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <button
+          onClick={onToggleFav}
+          title={fav ? 'Quitar de favoritos' : 'Guardar lote'}
+          style={{
+            position: 'absolute', top: 10, right: 10, width: 30, height: 30,
+            borderRadius: 2, cursor: 'pointer', fontSize: 13, lineHeight: 1,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            border: `1px solid ${fav ? '#6E4A2B' : '#C3BBA8'}`,
+            background: fav ? '#6E4A2B' : 'rgba(251,249,243,0.9)',
+            color: fav ? '#FBF9F3' : '#A89E88',
+          }}
+        >
+          ♥
+        </button>
+        <span style={{ fontFamily: 'var(--font-ibm-mono)', fontSize: 9.5, letterSpacing: '0.08em', color: '#8A8068', textTransform: 'uppercase' }}>
+          [ foto · lote {lote.lote} ]
+        </span>
+      </div>
+
+      {/* Number + raza */}
+      <div style={{ padding: '14px 16px 0', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 8 }}>
+        <span style={{ fontFamily: 'var(--font-ibm-sans)', fontWeight: 700, fontSize: 24, lineHeight: 0.95, color: '#23211B' }}>
+          Lote {lote.lote}
+        </span>
+        <span style={{ fontFamily: 'var(--font-ibm-sans)', fontWeight: 700, fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#21392A', border: '1px solid #C3BBA8', padding: '4px 7px', borderRadius: 2 }}>
+          {lote.raza}
+        </span>
+      </div>
+
+      {/* Data rows */}
+      <div style={{ padding: '12px 16px 0', display: 'flex', flexDirection: 'column' }}>
+        {[
+          { k: 'RP', v: lote.rp },
+          { k: 'Padre', v: lote.padre },
+          { k: 'Nacido', v: lote.nacido },
+        ].map((r) => (
+          <div key={r.k} style={{ display: 'flex', justifyContent: 'space-between', gap: 10, padding: '7px 0', borderTop: '1px solid #E2DAC9', fontFamily: 'var(--font-ibm-sans)', fontSize: 12.5 }}>
+            <span style={{ color: '#9A9384', fontWeight: 600 }}>{r.k}</span>
+            <span style={{ color: '#23211B', fontWeight: 600, textAlign: 'right' }}>{r.v}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Highlights */}
+      <div style={{ padding: '11px 16px', marginTop: 2 }}>
+        <span style={{ fontFamily: 'var(--font-ibm-sans)', fontSize: 12, lineHeight: 1.4, color: '#4A463C' }}>
+          <span style={{ color: '#6E4A2B', fontWeight: 700 }}>Destacado: </span>
+          {lote.highlights.join(' · ')}
+        </span>
+      </div>
+
+      {/* Actions */}
+      <div style={{ display: 'flex', alignItems: 'stretch', borderTop: '1px solid #C3BBA8', marginTop: 'auto' }}>
+        <button
+          onClick={onOpen}
+          style={{ flex: 1, background: '#21392A', color: '#EFE9DC', border: 'none', cursor: 'pointer', fontFamily: 'var(--font-ibm-sans)', fontWeight: 700, fontSize: 12, letterSpacing: '0.05em', textTransform: 'uppercase', padding: 13 }}
+        >
+          Ver ficha
+        </button>
+        <a
+          href={waLote(lote.lote, lote.rp)}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-ibm-sans)', fontWeight: 700, fontSize: 12, letterSpacing: '0.04em', textTransform: 'uppercase', color: '#21392A', textDecoration: 'none', padding: '13px 16px', borderLeft: '1px solid #C3BBA8' }}
+        >
+          Consultar
+        </a>
+      </div>
+    </article>
+  );
+}

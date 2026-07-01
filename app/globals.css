@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* ── Paleta Rincón de Francia ── */
+  --color-rdf-green:        #21392A;
+  --color-rdf-green-hover:  #2C4A38;
+  --color-rdf-cream:        #EFE9DC;
+  --color-rdf-cream-card:   #FBF9F3;
+  --color-rdf-cream-sec:    #E8E1D1;
+  --color-rdf-brown:        #6E4A2B;
+  --color-rdf-border:       #C3BBA8;
+  --color-rdf-border-light: #D8D1C1;
+  --color-rdf-border-xlight:#E2DAC9;
+  --color-rdf-text:         #23211B;
+  --color-rdf-body:         #4A463C;
+  --color-rdf-muted:        #6E695C;
+  --color-rdf-label:        #9A9384;
+  --color-rdf-wa:           #8FBF7F;
+
+  /* ── Tipografía ── */
+  --font-serif:  'IBM Plex Serif', Georgia, serif;
+  --font-sans:   'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono:   'IBM Plex Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #EFE9DC;
+  color: #23211B;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection { background: #21392A; color: #EFE9DC; }
+
+input, textarea, select, button { font-family: inherit; }
+
+a { color: inherit; }
+
+/* Patrón de placeholder para fotos */
+.photo-placeholder {
+  background: repeating-linear-gradient(
+    135deg,
+    #E4DDCE 0 13px,
+    #ECE5D6 13px 26px
+  );
+}
+
+/* Focus ring coherente */
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #21392A !important;
+}
