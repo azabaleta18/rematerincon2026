@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { waGeneral } from '@/lib/whatsapp';
 
 interface Props {
@@ -66,14 +67,21 @@ export default function HeroSection({ onGoCatalog, isMobile }: Props) {
           </div>
         </div>
 
-        {/* Right: photo placeholder */}
-        {!isMobile && (
-          <div className="photo-placeholder" style={{ position: 'relative', borderLeft: '1px solid #C3BBA8', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', padding: 18 }}>
-            <span style={{ fontFamily: 'var(--font-ibm-mono)', fontSize: 10.5, letterSpacing: '0.08em', color: '#8A8068', textTransform: 'uppercase', border: '1px solid #C3BBA8', background: 'rgba(251,249,243,0.7)', padding: '7px 12px' }}>
-              [ Fotografía — toros / campo ]
-            </span>
-          </div>
-        )}
+        {/* Right: photo */}
+        <div style={{ position: 'relative', borderLeft: isMobile ? 'none' : '1px solid #C3BBA8', minHeight: isMobile ? 260 : 'auto', overflow: 'hidden' }}>
+          <Image
+            src="/toros.jpg"
+            alt="Toros Hereford — Rincón de Francia"
+            fill
+            style={{ objectFit: 'cover', objectPosition: 'center 30%' }}
+            priority
+            sizes="(max-width: 768px) 100vw, 50vw"
+          />
+          {/* Gradient overlay — izquierda hacia el texto */}
+          {!isMobile && (
+            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, #EFE9DC 0%, transparent 18%)' }} />
+          )}
+        </div>
       </div>
     </section>
   );
