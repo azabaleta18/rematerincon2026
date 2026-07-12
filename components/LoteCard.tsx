@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import type { Lote } from '@/lib/types';
 import { waLote } from '@/lib/whatsapp';
 
@@ -33,8 +34,15 @@ export default function LoteCard({ lote, fav, onOpen, onToggleFav }: Props) {
 
   return (
     <article style={{ background: '#FBF9F3', border: '1px solid #C3BBA8', borderRadius: 2, overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-      {/* Photo placeholder */}
-      <div className="photo-placeholder" style={{ position: 'relative', height: 170, borderBottom: '1px solid #C3BBA8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      {/* Photo */}
+      <div style={{ position: 'relative', height: 170, borderBottom: '1px solid #C3BBA8', overflow: 'hidden' }}>
+        <Image
+          src="/toros.jpg"
+          alt={`Lote ${lote.lote}`}
+          fill
+          style={{ objectFit: 'cover', objectPosition: 'center 25%' }}
+          sizes="300px"
+        />
         <button
           onClick={onToggleFav}
           title={fav ? 'Quitar de favoritos' : 'Guardar lote'}
@@ -42,16 +50,21 @@ export default function LoteCard({ lote, fav, onOpen, onToggleFav }: Props) {
             position: 'absolute', top: 10, right: 10, width: 30, height: 30,
             borderRadius: 2, cursor: 'pointer', fontSize: 13, lineHeight: 1,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            border: `1px solid ${fav ? '#6E4A2B' : '#C3BBA8'}`,
-            background: fav ? '#6E4A2B' : 'rgba(251,249,243,0.9)',
-            color: fav ? '#FBF9F3' : '#A89E88',
+            border: `1px solid ${fav ? '#6E4A2B' : 'rgba(195,187,168,0.7)'}`,
+            background: fav ? '#6E4A2B' : 'rgba(251,249,243,0.85)',
+            color: fav ? '#FBF9F3' : '#6E695C',
+            zIndex: 1,
           }}
         >
           ♥
         </button>
-        <span style={{ fontFamily: 'var(--font-ibm-mono)', fontSize: 9.5, letterSpacing: '0.08em', color: '#8A8068', textTransform: 'uppercase' }}>
-          [ foto · lote {lote.lote} ]
-        </span>
+        {lote.destacadoLabel && (
+          <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(to top, rgba(33,57,42,0.75) 0%, transparent 100%)', padding: '18px 12px 8px', zIndex: 1 }}>
+            <span style={{ fontFamily: 'var(--font-ibm-sans)', fontWeight: 700, fontSize: 10, letterSpacing: '0.07em', textTransform: 'uppercase', color: '#EFE9DC' }}>
+              ★ {lote.destacadoLabel}
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Number + cabaña badge */}
@@ -82,14 +95,6 @@ export default function LoteCard({ lote, fav, onOpen, onToggleFav }: Props) {
         </div>
       </div>
 
-      {/* Highlights */}
-      {lote.destacadoLabel && (
-        <div style={{ padding: '10px 16px 0' }}>
-          <span style={{ fontFamily: 'var(--font-ibm-sans)', fontSize: 11.5, lineHeight: 1.4, color: '#6E4A2B', fontWeight: 700 }}>
-            {lote.destacadoLabel}
-          </span>
-        </div>
-      )}
 
       {/* Actions */}
       <div style={{ display: 'flex', alignItems: 'stretch', borderTop: '1px solid #C3BBA8', marginTop: 'auto' }}>

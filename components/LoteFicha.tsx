@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import type { Lote, Animal } from '@/lib/types';
 import { waLote, waShare } from '@/lib/whatsapp';
 
@@ -85,15 +86,26 @@ export default function LoteFicha({ lote, onGoCatalog, isMobile }: Props) {
 
           {/* Gallery */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            <div className="photo-placeholder" style={{ position: 'relative', aspectRatio: '4/3', border: '1px solid #C3BBA8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <span style={{ fontFamily: 'var(--font-ibm-mono)', fontSize: 11, letterSpacing: '0.08em', color: '#8A8068', textTransform: 'uppercase' }}>
-                [ fotos / video · lote {lote.lote} ]
-              </span>
+            <div style={{ position: 'relative', aspectRatio: '4/3', border: '1px solid #C3BBA8', overflow: 'hidden' }}>
+              <Image
+                src="/toros.jpg"
+                alt={`Lote ${lote.lote} — foto principal`}
+                fill
+                style={{ objectFit: 'cover', objectPosition: 'center 20%' }}
+                priority
+                sizes="(max-width: 768px) 100vw, 520px"
+              />
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 10 }}>
-              {['+ foto', '+ foto', '+ video'].map((g, i) => (
-                <div key={i} className="photo-placeholder" style={{ aspectRatio: '1/1', border: '1px solid #C3BBA8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <span style={{ fontFamily: 'var(--font-ibm-mono)', fontSize: 9, letterSpacing: '0.06em', color: '#8A8068', textTransform: 'uppercase' }}>{g}</span>
+              {[0, 1, 2].map((i) => (
+                <div key={i} style={{ position: 'relative', aspectRatio: '1/1', border: '1px solid #C3BBA8', overflow: 'hidden' }}>
+                  <Image
+                    src="/toros.jpg"
+                    alt={`Lote ${lote.lote} — foto ${i + 2}`}
+                    fill
+                    style={{ objectFit: 'cover', objectPosition: `${20 + i * 30}% 25%` }}
+                    sizes="160px"
+                  />
                 </div>
               ))}
             </div>

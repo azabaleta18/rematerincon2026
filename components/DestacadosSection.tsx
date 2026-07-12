@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import type { Lote } from '@/lib/types';
 
 interface Props {
@@ -33,9 +34,17 @@ export default function DestacadosSection({ lotes, onOpen }: Props) {
                 onClick={() => onOpen(l.id)}
                 style={{ textAlign: 'left', background: '#FBF9F3', border: '1px solid #C3BBA8', borderRadius: 2, overflow: 'hidden', cursor: 'pointer', padding: 0, display: 'flex', flexDirection: 'column' }}
               >
-                <div className="photo-placeholder" style={{ position: 'relative', height: 150, borderBottom: '1px solid #C3BBA8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <span style={{ fontFamily: 'var(--font-ibm-mono)', fontSize: 9.5, letterSpacing: '0.08em', color: '#8A8068', textTransform: 'uppercase' }}>
-                    [ foto · lote {l.lote} ]
+                <div style={{ position: 'relative', height: 150, borderBottom: '1px solid #C3BBA8', overflow: 'hidden' }}>
+                  <Image
+                    src="/toros.jpg"
+                    alt={`Lote ${l.lote}`}
+                    fill
+                    style={{ objectFit: 'cover', objectPosition: 'center 20%' }}
+                    sizes="300px"
+                  />
+                  <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(33,57,42,0.6) 0%, transparent 55%)' }} />
+                  <span style={{ position: 'absolute', bottom: 8, left: 12, fontFamily: 'var(--font-ibm-sans)', fontWeight: 700, fontSize: 9, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#EFE9DC' }}>
+                    ★ {l.destacadoLabel}
                   </span>
                 </div>
                 <div style={{ padding: '14px 16px 16px', display: 'flex', flexDirection: 'column', gap: 6, flex: 1 }}>
