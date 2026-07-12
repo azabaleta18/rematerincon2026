@@ -2,11 +2,11 @@
 
 const INFO = [
   { label: 'Fecha', value: 'Martes 13 de octubre de 2026' },
-  { label: 'Lugar', value: 'Rincón de Francia, Young, Río Negro' },
-  { label: 'Hora', value: 'A confirmar' },
-  { label: 'Modalidad', value: 'A confirmar (presencial / online)' },
-  { label: 'Categoría', value: 'Toros Hereford y Polled Hereford' },
-  { label: 'Contacto', value: 'WhatsApp +598 98 352 367' },
+  { label: 'Lugar', value: 'Ruta 3, Km 293 — Young, Río Negro' },
+  { label: 'Hora', value: '15 hs.' },
+  { label: 'Condiciones', value: '180 días libres' },
+  { label: 'Categoría', value: '14 lotes · Hereford y Polled Hereford' },
+  { label: 'Rematadores', value: 'Romualdo & Cía · Carlos F. Indarte' },
 ];
 
 export default function InfoSection() {

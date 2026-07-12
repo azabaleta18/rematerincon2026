@@ -1,20 +1,31 @@
-const PHONE = '59898352367';
+const PHONE_RDF = '59898707996'; // Joaquín Zabaleta — Rincón de Francia
+const PHONE_MA  = '59899641517'; // Ignacio Tellechea — Manguera Azul
 
-export function waUrl(text: string): string {
-  return `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+function waUrl(text: string, phone = PHONE_RDF): string {
+  return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 }
 
-export const waGeneral = waUrl('Hola, quiero consultar por el Remate Rincón de Francia 2026.');
-export const waCondiciones = waUrl('Hola, quiero conocer las condiciones del Remate Rincón de Francia 2026.');
+export const waGeneral = waUrl(
+  'Hola, quiero consultar por el Remate 2026 "Hereford con Historia" — Rincón de Francia / Manguera Azul.'
+);
 
-export function waLote(lote: number, rp: string): string {
+export const waCondiciones = waUrl(
+  'Hola, quiero conocer las condiciones del Remate 2026 "Hereford con Historia".'
+);
+
+export function waLote(lote: number, rps: string[], cabana: string): string {
+  const phone = cabana === 'Manguera Azul' ? PHONE_MA : PHONE_RDF;
+  const rpStr = rps.map((rp) => `RP ${rp}`).join(', ');
   return waUrl(
-    `Hola, quiero consultar por el Lote ${lote} (RP ${rp}) del Remate Rincón de Francia 2026.`
+    `Hola, quiero consultar por el Lote ${lote} (${rpStr}) del Remate 2026 "Hereford con Historia".`,
+    phone
   );
 }
 
-export function waShare(lote: number, raza: string, rp: string): string {
+export function waShare(lote: number, cabana: string): string {
+  const phone = cabana === 'Manguera Azul' ? PHONE_MA : PHONE_RDF;
   return waUrl(
-    `Mirá este lote del Remate Rincón de Francia 2026 — Lote ${lote}, ${raza}, RP ${rp}.`
+    `Mirá este lote del Remate 2026 "Hereford con Historia" — Lote ${lote}, ${cabana}.`,
+    phone
   );
 }

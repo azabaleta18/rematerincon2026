@@ -1,46 +1,45 @@
-export interface EPD {
-  s: string;
-  v: string;
+export interface EPDPanamericano {
+  nac: number;
+  dest: number;
+  mes18: number;
+  pa: number;
+  leche: number;
+  aob: number;
+  grasa: number;
+  ce: number;
+  iCria: number;
+  iCom: number;
+  pigOI: number;
+  pigOD: number;
+  ceCm: number;
+}
+
+export interface Animal {
+  rp: string;
+  tipo: 'Mocho' | 'Astado';
+  fecha: string;
+  padre: string;
+  abueloMaterno: string;
+  epd: EPDPanamericano;
 }
 
 export interface Lote {
   id: number;
   lote: number;
-  rp: string;
-  raza: 'Hereford' | 'Polled Hereford';
-  padre: string;
-  madre: string;
-  abuelo: string;
-  nacido: string;
-  pn: string;
-  pd: string;
-  pa: string;
-  pig: string;
+  cabana: 'Rincón de Francia' | 'Manguera Azul';
+  animales: Animal[];
   destacadoLabel?: string;
   highlights: string[];
   tags: string[];
-  epd: EPD[];
-  obs: string;
-  rec: string;
-}
-
-export interface InfoItem {
-  label: string;
-  value: string;
-}
-
-export interface Paso {
-  n: string;
-  titulo: string;
-  texto: string;
+  obs?: string;
 }
 
 export type View = 'home' | 'lote';
 export type Filter =
   | 'todos'
   | 'destacados'
-  | 'vaquillonas'
-  | 'bajopeso'
-  | 'desarrollo'
+  | 'rdf'
+  | 'ma'
   | 'polled'
-  | 'hereford';
+  | 'hereford'
+  | 'desarrollo';

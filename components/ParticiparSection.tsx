@@ -3,13 +3,20 @@
 import { waGeneral, waCondiciones } from '@/lib/whatsapp';
 
 const PASOS = [
-  { n: '1', titulo: 'Revisar el catálogo digital', texto: 'Recorré los lotes disponibles, fichas y datos técnicos desde el celular.' },
-  { n: '2', titulo: 'Consultar por los lotes de interés', texto: 'Escribinos por WhatsApp indicando el número de lote que te interesa.' },
-  { n: '3', titulo: 'Coordinar modalidad y condiciones', texto: 'Acordamos condiciones, modalidad de participación y logística.' },
-  { n: '4', titulo: 'Participar el día del remate', texto: 'El martes 13 de octubre, presencial u online según se confirme.' },
+  { n: '1', titulo: 'Revisar el catálogo digital', texto: 'Recorré los lotes disponibles, fichas y EPDs Panamericano 2025 desde el celular o desktop.' },
+  { n: '2', titulo: 'Consultar por los lotes de interés', texto: 'Escribinos por WhatsApp indicando el número de lote — el mensaje incluye los RPs automáticamente.' },
+  { n: '3', titulo: 'Coordinar condiciones y modalidad', texto: '180 días libres. Descuentos: 5% contado, 2% preofertando, 3% por 6+ toros, 1.5% por 3+ toros.' },
+  { n: '4', titulo: 'Participar el día del remate', texto: 'Martes 13 de octubre, 15 hs. en Ruta 3, Km 293 – Young, Río Negro. Transmite Paisano TV.' },
 ];
 
-const LOGISTICA = ['Escritorio / rematador', 'Transmisión', 'Financiación', 'Flete', 'Condiciones sanitarias'];
+const CONDICIONES = [
+  '180 días libres',
+  '5% al contado',
+  '2% preofertando',
+  '3% por 6+ toros',
+  '1.5% por 3+ toros',
+  'Transmisión Paisano TV',
+];
 
 interface Props { isMobile: boolean }
 
@@ -24,7 +31,7 @@ export default function ParticiparSection({ isMobile }: Props) {
             Cómo participar del remate
           </h2>
           <p style={{ fontFamily: 'var(--font-ibm-sans)', fontSize: 15, lineHeight: 1.55, color: '#4A463C', margin: '2px 0 10px' }}>
-            Información práctica para comprar o seguir el remate desde cualquier punto del país.
+            Rematan Romualdo &amp; Cía y Carlos F. Indarte Negocios Rurales. Condiciones 180 días libres con descuentos por contado y volumen.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
             <a href={waGeneral} target="_blank" rel="noopener noreferrer"
@@ -55,12 +62,12 @@ export default function ParticiparSection({ isMobile }: Props) {
 
           <div style={{ borderTop: '1px solid #C3BBA8', paddingTop: 18, marginTop: 6 }}>
             <span style={{ fontFamily: 'var(--font-ibm-sans)', fontWeight: 700, fontSize: 9.5, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#9A9384', display: 'block', marginBottom: 10 }}>
-              A confirmar para esta edición
+              Condiciones confirmadas
             </span>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
-              {LOGISTICA.map((x) => (
+              {CONDICIONES.map((x) => (
                 <span key={x} style={{ fontFamily: 'var(--font-ibm-sans)', fontWeight: 600, fontSize: 12, color: '#5A554A', border: '1px solid #C3BBA8', background: '#FBF9F3', padding: '7px 12px', borderRadius: 2 }}>
-                  {x} <span style={{ color: '#9A9384', fontWeight: 500 }}>· a confirmar</span>
+                  {x}
                 </span>
               ))}
             </div>

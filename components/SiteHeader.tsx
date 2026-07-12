@@ -27,7 +27,7 @@ export default function SiteHeader({ onGoHome, onGoSection, showNav }: Props) {
           gap: 12, flexWrap: 'wrap', textAlign: 'center',
         }}>
           <span style={{ fontFamily: 'var(--font-ibm-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'rgba(239,233,220,0.92)' }}>
-            Remate anual de toros
+            26° Remate — Hereford con Historia
           </span>
           <span style={{ color: 'rgba(239,233,220,0.4)' }}>·</span>
           <span style={{ fontFamily: 'var(--font-ibm-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '0.07em', textTransform: 'uppercase', color: 'rgba(239,233,220,0.92)' }}>
@@ -35,7 +35,7 @@ export default function SiteHeader({ onGoHome, onGoSection, showNav }: Props) {
           </span>
           <span style={{ color: 'rgba(239,233,220,0.4)' }}>·</span>
           <span style={{ fontFamily: 'var(--font-ibm-sans)', fontWeight: 600, fontSize: 11, letterSpacing: '0.07em', textTransform: 'uppercase', color: 'rgba(239,233,220,0.92)' }}>
-            Young, Río Negro
+            Ruta 3, Km 293 · Young, Río Negro
           </span>
         </div>
       </div>
@@ -58,7 +58,7 @@ export default function SiteHeader({ onGoHome, onGoSection, showNav }: Props) {
               Rincón de Francia
             </span>
             <span style={{ fontFamily: 'var(--font-ibm-sans)', fontWeight: 600, fontSize: 9.5, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#6E4A2B', marginTop: 3 }}>
-              Cabaña ganadera · Hereford
+              Hereford con Historia · Young, Río Negro
             </span>
           </button>
 

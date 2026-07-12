@@ -6,11 +6,11 @@ import LoteCard from './LoteCard';
 const FILTERS: { key: Filter; label: string }[] = [
   { key: 'todos', label: 'Todos' },
   { key: 'destacados', label: 'Destacados' },
-  { key: 'vaquillonas', label: 'Para vaquillonas' },
-  { key: 'bajopeso', label: 'Bajo peso al nacer' },
-  { key: 'desarrollo', label: 'Mayor desarrollo' },
+  { key: 'rdf', label: 'Rincón de Francia' },
+  { key: 'ma', label: 'Manguera Azul' },
   { key: 'polled', label: 'Polled Hereford' },
   { key: 'hereford', label: 'Hereford' },
+  { key: 'desarrollo', label: 'Mayor desarrollo' },
 ];
 
 interface Props {
@@ -24,8 +24,8 @@ interface Props {
 
 function matchFilter(l: Lote, f: Filter): boolean {
   if (f === 'todos') return true;
-  if (f === 'polled') return l.raza === 'Polled Hereford';
-  if (f === 'hereford') return l.raza === 'Hereford';
+  if (f === 'rdf') return l.cabana === 'Rincón de Francia';
+  if (f === 'ma') return l.cabana === 'Manguera Azul';
   return l.tags.includes(f);
 }
 
@@ -46,7 +46,7 @@ export default function CatalogoSection({ lotes, filter, favs, onSetFilter, onOp
         </h2>
 
         {/* Filter tabs */}
-        <div style={{ display: 'flex', gap: 24, overflowX: 'auto', borderBottom: '1px solid #C3BBA8', marginBottom: 26, WebkitOverflowScrolling: 'touch' as unknown as undefined }}>
+        <div style={{ display: 'flex', gap: 24, overflowX: 'auto', borderBottom: '1px solid #C3BBA8', marginBottom: 26 }}>
           {FILTERS.map((f) => {
             const active = filter === f.key;
             return (
